@@ -1,5 +1,6 @@
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Eye, ExternalLink, X } from "lucide-react";
+import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 
 const getDomain = (url) => {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
@@ -16,6 +17,10 @@ const IframePreviewDialog = ({ item, onClose, onOpenReader }) => {
       >
         {item && (
           <>
+            <VisuallyHidden.Root>
+              <DialogTitle>{item.title}</DialogTitle>
+              <DialogDescription>Prévisualisation de l'iframe {item.url}</DialogDescription>
+            </VisuallyHidden.Root>
             <div className="flex items-center gap-4 px-5 h-14 border-b border-primary/30 bg-background/60">
               <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-secondary">// PREVIEW</div>
               <div className="font-heading font-bold text-sm uppercase tracking-tight text-foreground truncate flex-1">
