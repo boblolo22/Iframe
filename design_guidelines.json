@@ -1,0 +1,106 @@
+{
+  "theme": "dark",
+  "archetype": "7 (Electric & Neon)",
+  "global_css_variables": {
+    "--background": "240 10% 3%",
+    "--foreground": "180 100% 90%",
+    "--card": "240 10% 5%",
+    "--card-foreground": "180 100% 90%",
+    "--popover": "240 10% 5%",
+    "--popover-foreground": "180 100% 90%",
+    "--primary": "180 100% 50%", 
+    "--primary-foreground": "240 10% 3%",
+    "--secondary": "300 100% 50%",
+    "--secondary-foreground": "0 0% 100%",
+    "--muted": "240 10% 12%",
+    "--muted-foreground": "180 20% 65%",
+    "--accent": "75 100% 50%",
+    "--accent-foreground": "240 10% 3%",
+    "--destructive": "348 100% 60%",
+    "--destructive-foreground": "0 0% 100%",
+    "--border": "180 100% 50% / 0.2",
+    "--input": "180 100% 50% / 0.2",
+    "--ring": "180 100% 50%",
+    "--radius": "0rem"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "'Unbounded', sans-serif",
+      "body": "'Chivo', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "import_url": "https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Unbounded:wght@200..900&display=swap",
+    "rules": {
+      "h1": "text-4xl sm:text-5xl font-heading font-black tracking-tighter uppercase text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-primary drop-shadow-[0_0_10px_rgba(0,255,255,0.4)]",
+      "h2": "text-2xl sm:text-3xl font-heading font-bold tracking-tight uppercase",
+      "h3": "text-xl sm:text-2xl font-heading font-semibold",
+      "body": "text-base font-body text-slate-300 leading-relaxed",
+      "mono_labels": "text-xs font-mono tracking-[0.2em] uppercase text-primary"
+    }
+  },
+  "layout": {
+    "strategy": "The 'Control Room' Grid (Mode B)",
+    "spacing_scale": "Tailwind standard, prioritize p-6 and p-8 for containers",
+    "structure": {
+      "app_shell": "h-screen w-full flex overflow-hidden bg-background text-foreground",
+      "sidebar": "w-64 border-r border-primary/20 bg-card/50 flex flex-col",
+      "main_content": "flex-1 flex flex-col h-full overflow-hidden relative",
+      "iframe_grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 p-6 overflow-y-auto"
+    }
+  },
+  "components": {
+    "login_screen": {
+      "container": "relative h-screen w-full flex items-center justify-center bg-black",
+      "overlay": "absolute inset-0 bg-black/70 backdrop-blur-sm z-0",
+      "card": "relative z-10 w-full max-w-md p-8 bg-card/80 border border-primary/30 shadow-[0_0_30px_rgba(0,255,255,0.15)] backdrop-blur-xl"
+    },
+    "iframe_card": {
+      "wrapper": "group relative flex flex-col p-5 bg-card border border-primary/20 hover:border-primary/60 transition-colors duration-300 h-full",
+      "hover_effect": "hover:shadow-[0_0_15px_rgba(0,255,255,0.2)] hover:-translate-y-1 transition-all",
+      "thumbnail": "aspect-video bg-muted border-b border-primary/20 mb-4 overflow-hidden relative grayscale group-hover:grayscale-0 transition-all duration-500 flex items-center justify-center",
+      "title": "font-heading text-lg font-bold text-primary mb-1 truncate",
+      "source_domain": "font-mono text-xs text-muted-foreground mb-3 truncate",
+      "badge": "inline-flex items-center px-2 py-0.5 border border-secondary/50 text-secondary font-mono text-xs uppercase bg-secondary/10"
+    },
+    "buttons": {
+      "primary": "bg-primary text-black font-heading font-bold uppercase tracking-wide hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(0,255,255,0.5)] transition-all rounded-none",
+      "secondary": "bg-transparent border border-secondary text-secondary font-heading font-bold uppercase hover:bg-secondary/10 hover:shadow-[0_0_15px_rgba(255,0,255,0.3)] transition-all rounded-none",
+      "destructive": "bg-transparent border border-destructive text-destructive font-heading uppercase hover:bg-destructive hover:text-white hover:shadow-[0_0_15px_rgba(255,51,102,0.5)] transition-all rounded-none"
+    },
+    "iframe_reader": {
+      "modal_or_view": "fixed inset-0 z-50 bg-background flex flex-col",
+      "header": "h-14 border-b border-primary/30 flex items-center justify-between px-6 bg-card shadow-[0_4px_20px_rgba(0,255,255,0.1)]",
+      "url_bar": "flex-1 mx-8 max-w-3xl bg-black border border-primary/30 px-4 py-1.5 flex items-center text-primary font-mono text-sm",
+      "iframe_container": "flex-1 w-full bg-black relative"
+    }
+  },
+  "textures_and_effects": {
+    "scanlines": "Create a global CSS class .scanlines { background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 2px, 3px 100%; pointer-events: none; position: absolute; inset: 0; z-index: 50; mix-blend-mode: overlay; opacity: 0.4; }",
+    "glow": "Box-shadows must be cyan (rgba(0, 255, 255, X)) or magenta (rgba(255, 0, 255, X)). No generic gray shadows.",
+    "crt_flicker": "Apply subtle keyframe opacity animation (0.98 to 1) on major containers."
+  },
+  "media": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1680992046615-065f58bcb4d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxkYXJrJTIwc2VydmVyJTIwcm9vbXxlbnwwfHx8fDE3NzgxMDcxMDF8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Dark server room with racks of equipment, to be used behind a dark overlay for the login screen."
+    },
+    "icons_library": "lucide-react"
+  },
+  "testing": {
+    "requirements": "All interactive elements, buttons, links, inputs, and major containers MUST have a `data-testid` attribute. Convention: kebab-case, role-based. e.g. `data-testid='login-button'`, `data-testid='iframe-card'`, `data-testid='folder-item'`."
+  },
+  "instructions_to_main_agent": [
+    "1. Strict adherence to Archetype 7: Do NOT use rounded corners (radius must be 0 or cut corners via clip-path if possible).",
+    "2. Inject the provided Google Fonts URL into the root HTML/CSS (index.css).",
+    "3. Overwrite Shadcn default styles to remove all border-radius (rounded-none) and use the neon primary/secondary colors.",
+    "4. For the login page, use the login_background media URL with a dark overlay (bg-black/70).",
+    "5. For the Iframe Reader View, design it like a hacking terminal: dark bg, monospace green/cyan URL bar.",
+    "6. Include the scanline texture via CSS on the main App Shell background to sell the Cyberpunk feel.",
+    "7. Do NOT use inter, space grotesk, or any generic sans-serif for headings. Unbounded is mandatory.",
+    "8. Ensure all standard contrast requirements are met (neon text on pure black is high contrast).",
+    "9. Use lucide-react for icons, but color them with neon accents.",
+    "10. MUST include `data-testid` on all buttons, forms, and cards.",
+    "11. Ensure there is a floating or fixed navigation/sidebar visible on desktop.",
+    "12. All file creation should happen with .js or .jsx, NOT .tsx (as per environment hints)."
+  ]
+}
